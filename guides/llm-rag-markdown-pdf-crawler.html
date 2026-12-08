@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website, PDF, arXiv &amp; Wikipedia to LLM Markdown RAG Crawler API | VectorData Studio</title>
+    <meta
+        name="description"
+        content="Convert websites, sitemaps, public PDFs, Wikipedia articles, and arXiv research papers into clean, deduplicated LLM Markdown chunks for RAG pipelines."
+    />
+    <link rel="canonical" href="https://hidayat-io.github.io/vectordata-hub/guides/llm-rag-markdown-pdf-crawler.html" />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Website & Sitemap to Clean LLM Markdown Crawler",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cloud API",
+          "url": "https://apify.com/vectordata-studio/website-to-llm-markdown-crawler",
+          "offers": {
+            "@type": "Offer",
+            "price": "0.002",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "VectorData Studio",
+            "url": "https://apify.com/vectordata-studio"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why convert webpages and PDFs to clean Markdown before vector embedding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Stripping HTML navigation, cookie banners, and boilerplate reduces token waste by 60-85% and improves RAG retrieval precision while providing SHA-256 hashes for incremental deduplication."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which RAG data sources does VectorData Studio support?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can ingest live webpages and XML sitemaps, public PDF documents, multilingual Wikipedia articles, arXiv papers, and PubMed biomedical literature via Pay-Per-Event APIs or MCP."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand" aria-label="VectorData Studio Home">
+                <span class="brand-text"><strong>VectorData</strong> Studio</span>
+            </a>
+            <nav class="site-nav" aria-label="Guide navigation">
+                <a href="../index.html#workbench">Live Tools</a>
+                <a href="../index.html#catalog">30-Actor Catalog</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="https://apify.com/vectordata-studio/website-to-llm-markdown-crawler" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                    LLM Markdown Crawler &#8599;
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-main">
+        <div class="container">
+            <article class="guide-article">
+                <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">&larr; Back to VectorData Hub</a>
+                    <span>/</span>
+                    <span>LLM &amp; RAG Markdown / PDF Crawler</span>
+                </nav>
+
+                <span class="section-kicker">AI Engineering &amp; Knowledge Ingestion</span>
+                <h1 class="hero-title">Website, PDF, arXiv &amp; Wikipedia to LLM Markdown RAG</h1>
+                <p class="hero-subtitle">
+                    Build zero-maintenance RAG knowledge pipelines with deterministic Markdown extraction, token estimates, SHA-256 deduplication hashes, and pre-chunked scientific/encyclopedic corpora.
+                </p>
+
+                <div class="cta-row">
+                    <a href="https://apify.com/vectordata-studio/website-to-llm-markdown-crawler" target="_blank" rel="noopener noreferrer" class="btn-conversion">
+                        Website to LLM Markdown ($0.002/page) &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio/pdf-text-markdown-extractor" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        PDF to Markdown ($0.004/pdf) &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio/wikipedia-rag-knowledge-scraper" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                        Wikipedia RAG Chunks &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio/arxiv-research-paper-scraper" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                        arXiv Papers Scraper &#8599;
+                    </a>
+                </div>
+
+                <section class="guide-section">
+                    <h2>4 Specialized Actors for Production RAG Pipelines</h2>
+                    <ul>
+                        <li><strong>Web &amp; Sitemaps:</strong> <code>website-to-llm-markdown-crawler</code> ($0.002/page) auto-discovers <code>sitemap.xml</code>, strips nav/footers, and outputs clean Markdown + SHA-256 hashes.</li>
+                        <li><strong>Public PDFs:</strong> <code>pdf-text-markdown-extractor</code> ($0.004/pdf) extracts clean Markdown, page counts, and token counts from whitepapers and manuals.</li>
+                        <li><strong>Encyclopedic Chunks:</strong> <code>wikipedia-rag-knowledge-scraper</code> ($0.003/article) outputs multilingual Wikipedia plaintext split into ready-to-embed chunks.</li>
+                        <li><strong>Scientific Literature:</strong> <code>arxiv-research-paper-scraper</code> ($0.002/paper) extracts abstracts, authors, categories, and direct PDF links from the official arXiv Atom API.</li>
+                    </ul>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Ingest Documentation &amp; PDFs via cURL</h2>
+                    <pre class="code-block"><code>curl -X POST "https://api.apify.com/v2/acts/vectordata-studio~website-to-llm-markdown-crawler/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "startUrls": ["https://docs.apify.com/llms.txt"],
+    "maxPages": 25
+  }'</code></pre>
+
+                    <pre class="code-block"><code>// Extract clean Markdown from public PDFs:
+curl -X POST "https://api.apify.com/v2/acts/vectordata-studio~pdf-text-markdown-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "pdfUrls": ["https://arxiv.org/pdf/1706.03762.pdf"]
+  }'</code></pre>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3>Why convert webpages and PDFs to clean Markdown before vector embedding?</h3>
+                            <p>Stripping HTML boilerplate reduces token bloat by 60&ndash;85%, preserves heading hierarchy for semantic chunking, and includes SHA-256 content hashes to skip unchanged documents.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>Which RAG data sources does VectorData Studio support?</h3>
+                            <p>Webpages and XML sitemaps, public PDFs, multilingual Wikipedia articles, arXiv papers, and NCBI PubMed biomedical literature.</p>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand"><strong>VectorData Studio</strong> &mdash; <a href="../index.html">Back to 30-Actor Hub</a></p>
+            <div class="footer-links">
+                <a href="./vectordata-mcp-server.html">MCP Server Guide</a>
+                <a href="https://apify.com/vectordata-studio" target="_blank" rel="noopener noreferrer">Apify Store &#8599;</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

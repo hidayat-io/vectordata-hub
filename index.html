@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VectorData Studio — 6 Free B2B Micro-Tools &amp; 30 Pay-Per-Event Data APIs</title>
+    <meta
+        name="description"
+        content="6 free 100% client-side B2B utilities (Email &amp; DMARC Grader, SaaS Outage Checker, OSS CVE Risk Auditor, HN Buying-Intent Finder, Apple App Store Lookup, Podcast Finder) plus 30 pay-per-event Apify &amp; MCP data APIs."
+    />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="VectorData Studio Home">
+                <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                    <path d="M8 9.5L14 19.5L20 9.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="14" cy="9.5" r="1.75" fill="#10b981" />
+                </svg>
+                <span class="brand-text">
+                    <strong>VectorData</strong> Studio
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#workbench">Live Tools</a>
+                <a href="#catalog">30-Actor Catalog</a>
+                <a href="#guides">Guides</a>
+                <a href="#integrations">Clay &amp; MCP</a>
+                <a href="#legal">Legal Hub</a>
+                <a
+                    href="https://apify.com/vectordata-studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="nav-cta"
+                >
+                    Apify Store &#8599;
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero & Tabbed 6-Tool Workbench -->
+        <section id="workbench" class="hero-section">
+            <div class="container">
+                <div class="hero-badge">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>6 Free Client-Side Tools &bull; Zero Signup &bull; $0 Fixed Burn</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Free B2B Intelligence &amp; <span class="text-gradient">Live Audit Suite</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Run instant browser-side checks across Email/DMARC, SaaS Statuspages, npm/OSV CVEs, Hacker News buying-intent, Apple App Store apps, and Podcast directories — or scale via Apify &amp; MCP.
+                </p>
+
+                <!-- Accessible Tab Bar -->
+                <div class="tool-tablist" role="tablist" aria-label="Free B2B Audit Tools">
+                    <button
+                        type="button"
+                        id="tab-email"
+                        class="tool-tab is-active"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-email"
+                        data-tab="email"
+                    >
+                        <span class="tab-badge">DNS</span>
+                        Email &amp; DMARC Grader
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-status"
+                        class="tool-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-status"
+                        data-tab="status"
+                        tabindex="-1"
+                    >
+                        <span class="tab-badge">OPS</span>
+                        SaaS Outage &amp; Status
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-oss"
+                        class="tool-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-oss"
+                        data-tab="oss"
+                        tabindex="-1"
+                    >
+                        <span class="tab-badge">CVE</span>
+                        OSS CVE &amp; Risk
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-hn"
+                        class="tool-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-hn"
+                        data-tab="hn"
+                        tabindex="-1"
+                    >
+                        <span class="tab-badge">GTM</span>
+                        HN Buying-Intent
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-appstore"
+                        class="tool-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-appstore"
+                        data-tab="appstore"
+                        tabindex="-1"
+                    >
+                        <span class="tab-badge">ASO</span>
+                        App Store Lookup
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-podcast"
+                        class="tool-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-podcast"
+                        data-tab="podcast"
+                        tabindex="-1"
+                    >
+                        <span class="tab-badge">RSS</span>
+                        Podcast Finder
+                    </button>
+                </div>
+
+                <!-- Panel 1: Email & DMARC Grader -->
+                <div
+                    id="panel-email"
+                    class="tool-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-email"
+                >
+                    <p class="panel-desc">
+                        Inspect MX provider, SPF RFC 7208 lookup limits, DMARC enforcement, DKIM selectors, BIMI, and MTA-STS directly via Cloudflare DNS-over-HTTPS.
+                    </p>
+                    <form id="audit-form" class="audit-form" novalidate>
+                        <label for="domain-input" class="sr-only">Company domain, email, or URL</label>
+                        <div class="input-group">
+                            <input
+                                id="domain-input"
+                                name="domain"
+                                type="text"
+                                inputmode="url"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Enter domain, URL, or email (e.g. stripe.com)"
+                                aria-describedby="audit-hint"
+                                required
+                            />
+                            <button id="audit-submit" type="submit" class="btn-primary">
+                                Run Free Audit
+                            </button>
+                        </div>
+                        <div id="audit-hint" class="sample-row">
+                            <span class="sample-label">Try live:</span>
+                            <button type="button" class="sample-chip" data-tool="email" data-value="stripe.com">stripe.com</button>
+                            <button type="button" class="sample-chip" data-tool="email" data-value="hubspot.com">hubspot.com</button>
+                            <button type="button" class="sample-chip" data-tool="email" data-value="cloudflare.com">cloudflare.com</button>
+                            <button type="button" class="sample-chip" data-tool="email" data-value="notion.so">notion.so</button>
+                        </div>
+                    </form>
+
+                    <div id="email-status" class="audit-status" role="status" aria-live="polite" hidden></div>
+
+                    <section id="email-result-section" class="audit-result-section" aria-live="polite" hidden>
+                        <div id="email-result-mount"></div>
+
+                        <aside class="conversion-banner" aria-label="Bulk Email Deliverability API Upgrade">
+                            <div class="conversion-copy">
+                                <span class="conversion-eyebrow">Scale to Bulk Lead Enrichment</span>
+                                <p class="conversion-headline">
+                                    Need to audit 1,000+ leads in Clay, n8n, or your CRM? Run bulk audits for <strong>$0.005/domain</strong> on VectorData Studio Apify API &rarr;
+                                </p>
+                            </div>
+                            <a
+                                href="https://apify.com/vectordata-studio/b2b-email-deliverability-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-conversion"
+                            >
+                                Run Bulk Audits ($0.005/domain) &#8599;
+                            </a>
+                        </aside>
+                    </section>
+                </div>
+
+                <!-- Panel 2: SaaS Outage & Status Checker -->
+                <div
+                    id="panel-status"
+                    class="tool-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-status"
+                    hidden
+                >
+                    <p class="panel-desc">
+                        Check live outages, degraded components, and active incidents directly from official Statuspage v2 JSON endpoints.
+                    </p>
+                    <form id="status-form" class="audit-form" novalidate>
+                        <label for="status-input" class="sr-only">Statuspage preset or HTTPS URL</label>
+                        <div class="input-group">
+                            <input
+                                id="status-input"
+                                name="service"
+                                type="text"
+                                inputmode="url"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Enter preset (e.g. github) or HTTPS Statuspage URL"
+                                aria-describedby="status-hint"
+                                required
+                            />
+                            <button id="status-submit" type="submit" class="btn-primary">
+                                Check Live Status
+                            </button>
+                        </div>
+                        <div id="status-hint" class="sample-row">
+                            <span class="sample-label">Verified presets:</span>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="github">github</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="cloudflare">cloudflare</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="openai">openai</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="anthropic">anthropic</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="vercel">vercel</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="supabase">supabase</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="shopify">shopify</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="discord">discord</button>
+                            <button type="button" class="sample-chip" data-tool="status" data-value="npm">npm</button>
+                        </div>
+                    </form>
+
+                    <div id="saas-status-msg" class="audit-status" role="status" aria-live="polite" hidden></div>
+
+                    <section id="saas-result-section" class="audit-result-section" aria-live="polite" hidden>
+                        <div id="saas-result-mount"></div>
+
+                        <aside class="conversion-banner" aria-label="Bulk SaaS Status API Upgrade">
+                            <div class="conversion-copy">
+                                <span class="conversion-eyebrow">Automated Outage Monitoring</span>
+                                <p class="conversion-headline">
+                                    Monitor 20+ SaaS vendors on a schedule with 30-day incident history &amp; Slack/n8n alerts for <strong>$0.004/check</strong> &rarr;
+                                </p>
+                            </div>
+                            <a
+                                href="https://apify.com/vectordata-studio/saas-status-outage-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-conversion"
+                            >
+                                Monitor Fleet ($0.004/check) &#8599;
+                            </a>
+                        </aside>
+                    </section>
+                </div>
+
+                <!-- Panel 3: OSS Package CVE & Risk Checker -->
+                <div
+                    id="panel-oss"
+                    class="tool-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-oss"
+                    hidden
+                >
+                    <p class="panel-desc">
+                        Query official npm Registry metadata and Google OSV vulnerability advisories in real time for CVEs, license risk, and deprecation.
+                    </p>
+                    <form id="oss-form" class="audit-form" novalidate>
+                        <label for="oss-input" class="sr-only">Lowercase npm package name</label>
+                        <div class="input-group">
+                            <input
+                                id="oss-input"
+                                name="package"
+                                type="text"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Enter lowercase npm package (e.g. lodash or @babel/core)"
+                                aria-describedby="oss-hint"
+                                required
+                            />
+                            <button id="oss-submit" type="submit" class="btn-primary">
+                                Scan Package CVEs
+                            </button>
+                        </div>
+                        <div id="oss-hint" class="sample-row">
+                            <span class="sample-label">Try package:</span>
+                            <button type="button" class="sample-chip" data-tool="oss" data-value="lodash">lodash</button>
+                            <button type="button" class="sample-chip" data-tool="oss" data-value="express">express</button>
+                            <button type="button" class="sample-chip" data-tool="oss" data-value="axios">axios</button>
+                            <button type="button" class="sample-chip" data-tool="oss" data-value="@babel/core">@babel/core</button>
+                        </div>
+                    </form>
+
+                    <div id="oss-status-msg" class="audit-status" role="status" aria-live="polite" hidden></div>
+
+                    <section id="oss-result-section" class="audit-result-section" aria-live="polite" hidden>
+                        <div id="oss-result-mount"></div>
+
+                        <aside class="conversion-banner" aria-label="Bulk OSS Package Auditor API">
+                            <div class="conversion-copy">
+                                <span class="conversion-eyebrow">CI/CD &amp; Supply-Chain Security</span>
+                                <p class="conversion-headline">
+                                    Audit entire npm &amp; PyPI dependency trees for CVEs, copyleft licenses, and abandonment for <strong>$0.003/package</strong> &rarr;
+                                </p>
+                            </div>
+                            <a
+                                href="https://apify.com/vectordata-studio/oss-package-risk-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-conversion"
+                            >
+                                Bulk Audit npm/PyPI ($0.003/package) &#8599;
+                            </a>
+                        </aside>
+                    </section>
+                </div>
+
+                <!-- Panel 4: Hacker News Buying-Intent Finder -->
+                <div
+                    id="panel-hn"
+                    class="tool-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-hn"
+                    hidden
+                >
+                    <p class="panel-desc">
+                        Search live Hacker News stories, Ask HN threads, and comments via Algolia API to surface high-intent SaaS buyers and competitor switchers.
+                    </p>
+                    <form id="hn-form" class="audit-form" novalidate>
+                        <label for="hn-input" class="sr-only">Topic or competitor keyword</label>
+                        <div class="input-group input-group-hn">
+                            <input
+                                id="hn-input"
+                                name="query"
+                                type="text"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Keyword or competitor (e.g. crm, invoice, scraping)"
+                                aria-describedby="hn-hint"
+                                required
+                            />
+                            <label for="hn-range" class="sr-only">Time range</label>
+                            <select id="hn-range" name="range" class="select-range" aria-label="Time range">
+                                <option value="24h">Last 24h</option>
+                                <option value="7d" selected>Last 7d</option>
+                                <option value="30d">Last 30d</option>
+                            </select>
+                            <button id="hn-submit" type="submit" class="btn-primary">
+                                Find Intent Signals
+                            </button>
+                        </div>
+                        <div id="hn-hint" class="sample-row">
+                            <span class="sample-label">Try keyword:</span>
+                            <button type="button" class="sample-chip" data-tool="hn" data-value="alternative to">alternative to</button>
+                            <button type="button" class="sample-chip" data-tool="hn" data-value="crm">crm</button>
+                            <button type="button" class="sample-chip" data-tool="hn" data-value="invoicing">invoicing</button>
+                            <button type="button" class="sample-chip" data-tool="hn" data-value="observability">observability</button>
+                        </div>
+                    </form>
+
+                    <div id="hn-status-msg" class="audit-status" role="status" aria-live="polite" hidden></div>
+
+                    <section id="hn-result-section" class="audit-result-section" aria-live="polite" hidden>
+                        <div id="hn-result-mount"></div>
+
+                        <aside class="conversion-banner" aria-label="Automated HN Buying-Intent Radar API">
+                            <div class="conversion-copy">
+                                <span class="conversion-eyebrow">Automated Social Selling Radar</span>
+                                <p class="conversion-headline">
+                                    Stream multi-keyword HN buying-intent alerts directly into Clay, n8n, or Slack for <strong>$0.002/signal</strong> &rarr;
+                                </p>
+                            </div>
+                            <a
+                                href="https://apify.com/vectordata-studio/hn-buying-intent-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-conversion"
+                            >
+                                Automate HN Radar ($0.002/signal) &#8599;
+                            </a>
+                        </aside>
+                    </section>
+                </div>
+
+                <!-- Panel 5: Apple App Store Lookup -->
+                <div
+                    id="panel-appstore"
+                    class="tool-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-appstore"
+                    hidden
+                >
+                    <p class="panel-desc">
+                        Look up iOS App Store apps, ratings, review volumes, pricing, and developer profiles directly via the Apple iTunes Search API.
+                    </p>
+                    <form id="appstore-form" class="audit-form" novalidate>
+                        <label for="appstore-input" class="sr-only">App Store keyword or app name</label>
+                        <div class="input-group input-group-hn">
+                            <input
+                                id="appstore-input"
+                                name="query"
+                                type="text"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Search iOS app or niche (e.g. notion, figma, shopify)"
+                                aria-describedby="appstore-hint"
+                                required
+                            />
+                            <label for="appstore-country" class="sr-only">App Store country</label>
+                            <select id="appstore-country" name="country" class="select-range" aria-label="App Store country">
+                                <option value="us" selected>US</option>
+                                <option value="gb">GB</option>
+                                <option value="id">ID</option>
+                                <option value="au">AU</option>
+                                <option value="ca">CA</option>
+                                <option value="de">DE</option>
+                            </select>
+                            <button id="appstore-submit" type="submit" class="btn-primary">
+                                Search App Store
+                            </button>
+                        </div>
+                        <div id="appstore-hint" class="sample-row">
+                            <span class="sample-label">Try app:</span>
+                            <button type="button" class="sample-chip" data-tool="appstore" data-value="notion">notion</button>
+                            <button type="button" class="sample-chip" data-tool="appstore" data-value="figma">figma</button>
+                            <button type="button" class="sample-chip" data-tool="appstore" data-value="shopify">shopify</button>
+                        </div>
+                    </form>
+
+                    <div id="appstore-status-msg" class="audit-status" role="status" aria-live="polite" hidden></div>
+
+                    <section id="appstore-result-section" class="audit-result-section" aria-live="polite" hidden>
+                        <div id="appstore-result-mount"></div>
+
+                        <aside class="conversion-banner" aria-label="Apple App Store Reviews Scraper API">
+                            <div class="conversion-copy">
+                                <span class="conversion-eyebrow">Bulk ASO &amp; Customer Pain Mining</span>
+                                <p class="conversion-headline">
+                                    Extract thousands of iOS App Store reviews with crash, billing &amp; feature-request tags for <strong>$0.005/app + $0.001/review</strong> &rarr;
+                                </p>
+                            </div>
+                            <a
+                                href="https://apify.com/vectordata-studio/apple-app-store-reviews-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-conversion"
+                            >
+                                Scrape App Reviews ($0.005/app + $0.001/review) &#8599;
+                            </a>
+                        </aside>
+                    </section>
+                </div>
+
+                <!-- Panel 6: Apple Podcast Finder -->
+                <div
+                    id="panel-podcast"
+                    class="tool-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-podcast"
+                    hidden
+                >
+                    <p class="panel-desc">
+                        Discover niche podcasts, episode counts, latest release dates, and direct RSS feed URLs for PR &amp; sponsorship prospecting.
+                    </p>
+                    <form id="podcast-form" class="audit-form" novalidate>
+                        <label for="podcast-input" class="sr-only">Podcast niche or show keyword</label>
+                        <div class="input-group input-group-hn">
+                            <input
+                                id="podcast-input"
+                                name="query"
+                                type="text"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Search podcast niche (e.g. b2b saas, ai engineering, ecommerce)"
+                                aria-describedby="podcast-hint"
+                                required
+                            />
+                            <label for="podcast-country" class="sr-only">Podcast store country</label>
+                            <select id="podcast-country" name="country" class="select-range" aria-label="Podcast store country">
+                                <option value="us" selected>US</option>
+                                <option value="gb">GB</option>
+                                <option value="id">ID</option>
+                                <option value="au">AU</option>
+                                <option value="ca">CA</option>
+                                <option value="de">DE</option>
+                            </select>
+                            <button id="podcast-submit" type="submit" class="btn-primary">
+                                Find Podcasts
+                            </button>
+                        </div>
+                        <div id="podcast-hint" class="sample-row">
+                            <span class="sample-label">Try niche:</span>
+                            <button type="button" class="sample-chip" data-tool="podcast" data-value="b2b saas">b2b saas</button>
+                            <button type="button" class="sample-chip" data-tool="podcast" data-value="ai engineering">ai engineering</button>
+                            <button type="button" class="sample-chip" data-tool="podcast" data-value="ecommerce">ecommerce</button>
+                        </div>
+                    </form>
+
+                    <div id="podcast-status-msg" class="audit-status" role="status" aria-live="polite" hidden></div>
+
+                    <section id="podcast-result-section" class="audit-result-section" aria-live="polite" hidden>
+                        <div id="podcast-result-mount"></div>
+
+                        <aside class="conversion-banner" aria-label="Podcast Directory Lead Scraper API">
+                            <div class="conversion-copy">
+                                <span class="conversion-eyebrow">Automated PR &amp; Sponsor Lead Gen</span>
+                                <p class="conversion-headline">
+                                    Automatically parse podcast RSS feeds to extract verified host contact emails &amp; websites for <strong>$0.005/podcast</strong> &rarr;
+                                </p>
+                            </div>
+                            <a
+                                href="https://apify.com/vectordata-studio/podcast-directory-lead-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-conversion"
+                            >
+                                Enrich Host Emails ($0.005/podcast) &#8599;
+                            </a>
+                        </aside>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full 30-Tool VectorData Studio API & MCP Catalog -->
+        <section id="catalog" class="catalog-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-kicker">VectorData Studio Portfolio</span>
+                        <h2 class="section-title">30 Production B2B &amp; AI Data Actors</h2>
+                        <p class="section-subtitle">
+                            Zero-subscription Pay-Per-Event APIs built for Clay, n8n, Make, and AI agents via Model Context Protocol (MCP).
+                        </p>
+                    </div>
+
+                    <div class="filter-bar" role="group" aria-label="Filter actors by category">
+                        <button type="button" class="filter-btn is-active" data-filter="all">All (30)</button>
+                        <button type="button" class="filter-btn" data-filter="growth">Growth &amp; Leads (12)</button>
+                        <button type="button" class="filter-btn" data-filter="churn">Apps &amp; E-Com (4)</button>
+                        <button type="button" class="filter-btn" data-filter="signals">Signals, News &amp; AI (14)</button>
+                    </div>
+                </div>
+
+                <div id="catalog-grid" class="catalog-grid">
+                    <!-- Actor 1 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Growth &amp; Deliverability</span>
+                            <span class="price-pill">$0.005 / domain</span>
+                        </div>
+                        <h3 class="actor-title">B2B Email Deliverability, SPF, DKIM &amp; DMARC Auditor</h3>
+                        <p class="actor-slug">vectordata-studio/b2b-email-deliverability-auditor</p>
+                        <p class="actor-desc">
+                            Bulk pure-DNS audit for email providers, SPF 10-lookup limits, DMARC enforcement, DKIM selectors, BIMI, MTA-STS, spoofing risk, and ready-to-send agency outreach hooks.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/b2b-email-deliverability-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 2 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Lead Enrichment</span>
+                            <span class="price-pill">$0.005 / domain</span>
+                        </div>
+                        <h3 class="actor-title">Website Tech Stack, Contact &amp; Company Enricher API</h3>
+                        <p class="actor-slug">vectordata-studio/website-tech-stack-contact-enricher</p>
+                        <p class="actor-desc">
+                            Enrich any B2B company domain or URL with detected frontend, CMS, analytics, and payment tech stacks, verified public emails, phones, social profiles, and CRM-ready summaries.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/website-tech-stack-contact-enricher"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 3 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Technical SEO &amp; GEO</span>
+                            <span class="price-pill">$0.004 / page</span>
+                        </div>
+                        <h3 class="actor-title">Website Technical SEO, GEO &amp; Metadata Auditor API</h3>
+                        <p class="actor-slug">vectordata-studio/website-seo-geo-metadata-auditor</p>
+                        <p class="actor-desc">
+                            Audit webpage URLs for technical SEO &amp; AI search (GEO) readiness: title/meta lengths, canonicals, JSON-LD types, robots.txt, sitemap.xml, llms.txt, and 0&ndash;100 scores.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; API Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/website-seo-geo-metadata-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 4 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">E-Com &amp; AI Search</span>
+                            <span class="price-pill">$0.008 / store</span>
+                        </div>
+                        <h3 class="actor-title">E-Commerce AI Shopping Readiness (GEO), Schema &amp; Pixel Auditor</h3>
+                        <p class="actor-slug">vectordata-studio/ecom-ai-shopping-auditor</p>
+                        <p class="actor-desc">
+                            Audit storefronts for ChatGPT, Perplexity, and Claude bot access, llms.txt, Product JSON-LD completeness, marketing pixels, installed apps, and agency outreach hooks.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Agency Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/ecom-ai-shopping-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 5 -->
+                    <article class="actor-card" data-category="churn">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-churn">SaaS &amp; Churn Intel</span>
+                            <span class="price-pill">$0.01 / app + $0.004 / review</span>
+                        </div>
+                        <h3 class="actor-title">Shopify App Store Review &amp; Churn Intelligence Radar</h3>
+                        <p class="actor-slug">vectordata-studio/shopify-app-churn-radar</p>
+                        <p class="actor-desc">
+                            Extract Shopify App Store profiles, pricing plans, and merchant reviews enriched with zero-LLM churn reason classification, competitor switch detection, and pain summaries.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; SaaS Intel</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/shopify-app-churn-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 6 -->
+                    <article class="actor-card" data-category="churn">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-churn">SaaS &amp; Churn Intel</span>
+                            <span class="price-pill">$0.005 / plugin + $0.003 / review</span>
+                        </div>
+                        <h3 class="actor-title">WordPress.org Plugin Churn, Support &amp; Abandoned Risk Radar</h3>
+                        <p class="actor-slug">vectordata-studio/wp-plugin-churn-radar</p>
+                        <p class="actor-desc">
+                            Extract WordPress.org plugin install &amp; support metrics, abandoned-plugin acquisition signals, and 1&ndash;5 star reviews with zero-LLM churn classification.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; M&amp;A Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/wp-plugin-churn-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 7 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Hiring &amp; Tech Signals</span>
+                            <span class="price-pill">$0.0015 / job</span>
+                        </div>
+                        <h3 class="actor-title">ATS Jobs &amp; Tech Hiring Radar (Greenhouse, Lever, Ashby)</h3>
+                        <p class="actor-slug">vectordata-studio/ats-tech-hiring-radar</p>
+                        <p class="actor-desc">
+                            Extract structured jobs from Greenhouse, Lever, and Ashby public JSON APIs enriched with 35+ detected B2B tech stack signals, salary ranges, seniority, and hiring summaries.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/ats-tech-hiring-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 8 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Buying Intent</span>
+                            <span class="price-pill">$0.002 / signal</span>
+                        </div>
+                        <h3 class="actor-title">Hacker News Buying-Intent &amp; Competitor Signal Radar</h3>
+                        <p class="actor-slug">vectordata-studio/hn-buying-intent-radar</p>
+                        <p class="actor-desc">
+                            Extract real-time Hacker News stories and comments via official Algolia API, enriched with deterministic buying-intent tags, willingness-to-pay detection, and keyword summaries.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; n8n Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/hn-buying-intent-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 9 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Security &amp; DevOps</span>
+                            <span class="price-pill">$0.003 / package</span>
+                        </div>
+                        <h3 class="actor-title">npm &amp; PyPI Security, CVE &amp; Maintenance Risk Auditor</h3>
+                        <p class="actor-slug">vectordata-studio/oss-package-risk-auditor</p>
+                        <p class="actor-desc">
+                            Audit npm and PyPI packages using official registry APIs and Google OSV vulnerability database for CVEs, copyleft license risk, downloads, deprecation, and abandonment.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; CI Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/oss-package-risk-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 10 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Reliability Intel</span>
+                            <span class="price-pill">$0.004 / check</span>
+                        </div>
+                        <h3 class="actor-title">SaaS Status Page, Outage &amp; Incident Intelligence API</h3>
+                        <p class="actor-slug">vectordata-studio/saas-status-outage-radar</p>
+                        <p class="actor-desc">
+                            Monitor live outages, degraded components, active &amp; 30-day incident counts, and reliability scores across 20+ SaaS status pages (GitHub, OpenAI, Stripe, Vercel) or any Statuspage URL.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Ops Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/saas-status-outage-radar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 11 -->
+                    <article class="actor-card" data-category="churn">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-churn">Mobile Apps &amp; ASO</span>
+                            <span class="price-pill">$0.005 / app + $0.001 / review</span>
+                        </div>
+                        <h3 class="actor-title">Apple App Store Reviews, Ratings &amp; Pain Scraper</h3>
+                        <p class="actor-slug">vectordata-studio/apple-app-store-reviews-scraper</p>
+                        <p class="actor-desc">
+                            Extract iOS App Store metadata, ratings, and customer reviews enriched with deterministic crash, billing, login, slowness, ads, and feature-request tags.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Product Intel</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/apple-app-store-reviews-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 12 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">News &amp; PR Streams</span>
+                            <span class="price-pill">$0.001 / article</span>
+                        </div>
+                        <h3 class="actor-title">Google News &amp; Custom RSS/Atom Feed Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/google-news-rss-scraper</p>
+                        <p class="actor-desc">
+                            Stream deduplicated Google News search results and custom RSS/Atom feeds with publisher, ISO timestamps, and clean snippets for AI agents and PR monitors.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; n8n Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/google-news-rss-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 13 -->
+                    <article class="actor-card" data-category="churn">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-churn">E-Com &amp; Merchandising</span>
+                            <span class="price-pill">$0.001 / product</span>
+                        </div>
+                        <h3 class="actor-title">Shopify Store Products, Pricing &amp; Stock Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/shopify-products-store-scraper</p>
+                        <p class="actor-desc">
+                            Extract Shopify store product catalogs, SKUs, min/max pricing, compare-at discount percentages, variant availability, vendor, and tags without proxies.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; E-Com Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/shopify-products-store-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 14 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Creator &amp; PR Leads</span>
+                            <span class="price-pill">$0.005 / podcast</span>
+                        </div>
+                        <h3 class="actor-title">Apple Podcasts &amp; RSS Host Email Lead Finder API</h3>
+                        <p class="actor-slug">vectordata-studio/podcast-directory-lead-scraper</p>
+                        <p class="actor-desc">
+                            Discover podcasts by niche and parse their RSS feeds for verified host contact emails, websites, latest episode dates, and sponsorship outreach leads.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/podcast-directory-lead-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 15 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">AI &amp; RAG Crawling</span>
+                            <span class="price-pill">$0.002 / page</span>
+                        </div>
+                        <h3 class="actor-title">Website &amp; Sitemap to Clean LLM Markdown Crawler</h3>
+                        <p class="actor-slug">vectordata-studio/website-to-llm-markdown-crawler</p>
+                        <p class="actor-desc">
+                            Convert webpages or auto-discovered sitemap.xml URLs into clean, navigation-stripped LLM Markdown with token estimates and SHA-256 deduplication hashes.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; RAG Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/website-to-llm-markdown-crawler"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 16 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Docs &amp; RAG Extraction</span>
+                            <span class="price-pill">$0.004 / pdf</span>
+                        </div>
+                        <h3 class="actor-title">PDF to Markdown &amp; Text Extractor API</h3>
+                        <p class="actor-slug">vectordata-studio/pdf-text-markdown-extractor</p>
+                        <p class="actor-desc">
+                            Extract clean text, Markdown, document metadata (title, author, pageCount), token estimates, and SHA-256 content hashes from public PDF URLs with zero native binary dependencies.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; RAG Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/pdf-text-markdown-extractor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 17 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Mobile Apps &amp; ASO</span>
+                            <span class="price-pill">$0.004 / app</span>
+                        </div>
+                        <h3 class="actor-title">Google Play Store App &amp; Reviews Scraper</h3>
+                        <p class="actor-slug">vectordata-studio/google-play-app-scraper</p>
+                        <p class="actor-desc">
+                            Extract Google Play Store Android app profiles (developer, category, ratings, price, icon, description) and embedded reviews with deterministic pain tags and sentiment.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Product Intel</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/google-play-app-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 18 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Lead Enrichment</span>
+                            <span class="price-pill">$0.004 / page</span>
+                        </div>
+                        <h3 class="actor-title">Website Contact Email, Phone &amp; Social Extractor</h3>
+                        <p class="actor-slug">vectordata-studio/website-contact-email-extractor</p>
+                        <p class="actor-desc">
+                            Extract verified B2B contact emails (bucketed into sales, support, press, and HR), phone numbers, and social profile URLs from company homepages and contact/about subpages.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/website-contact-email-extractor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 19 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Creator &amp; Media Signals</span>
+                            <span class="price-pill">$0.004 / channel</span>
+                        </div>
+                        <h3 class="actor-title">YouTube Channel RSS &amp; Video Monitor API</h3>
+                        <p class="actor-slug">vectordata-studio/youtube-channel-rss-monitor</p>
+                        <p class="actor-desc">
+                            Monitor YouTube channels by UC channel ID, URL, or @handle via official YouTube Atom RSS feeds&mdash;extracting profiles, latest video headlines, viewsCount, likesCount, and timestamps.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; n8n Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/youtube-channel-rss-monitor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 20 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Technical SEO &amp; Crawling</span>
+                            <span class="price-pill">$0.004 / sitemap</span>
+                        </div>
+                        <h3 class="actor-title">XML Sitemap &amp; Index URL Extractor API</h3>
+                        <p class="actor-slug">vectordata-studio/sitemap-url-extractor</p>
+                        <p class="actor-desc">
+                            Discover robots.txt Sitemap directives and /sitemap.xml endpoints, recursively expand &lt;sitemapindex&gt; child sitemaps, and extract deduplicated URLs with lastmod and priority metadata.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; SEO Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/sitemap-url-extractor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 21 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Hiring &amp; Remote Leads</span>
+                            <span class="price-pill">$0.001 / job</span>
+                        </div>
+                        <h3 class="actor-title">Remote Jobs Aggregator Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/remote-jobs-aggregator-scraper</p>
+                        <p class="actor-desc">
+                            Search and aggregate deduplicated remote engineering, AI, and SaaS job listings across Remotive and Arbeitnow public JSON APIs with company, location, tags, and ISO timestamps.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/remote-jobs-aggregator-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 22 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Developer &amp; OSS Leads</span>
+                            <span class="price-pill">$0.002 / repo</span>
+                        </div>
+                        <h3 class="actor-title">GitHub Repository &amp; Developer Lead Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/github-repo-lead-scraper</p>
+                        <p class="actor-desc">
+                            Query the official GitHub REST Search API to extract deduplicated open-source leads: stars, forks, ownerLogin, ownerType, language, topics, homepageUrl, and license metadata.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/github-repo-lead-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 23 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Financial &amp; SEC Intel</span>
+                            <span class="price-pill">$0.003 / filing</span>
+                        </div>
+                        <h3 class="actor-title">SEC EDGAR Filings &amp; Company Submissions API</h3>
+                        <p class="actor-slug">vectordata-studio/sec-edgar-filings-scraper</p>
+                        <p class="actor-desc">
+                            Resolve US public stock tickers to 10-digit SEC CIK numbers and extract structured 10-K, 10-Q, 8-K, and Form 4 filings with direct EDGAR Archive document URLs via official SEC JSON APIs.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; FinTech Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/sec-edgar-filings-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 24 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">AI Research &amp; RAG</span>
+                            <span class="price-pill">$0.002 / paper</span>
+                        </div>
+                        <h3 class="actor-title">arXiv Research Papers, Abstracts &amp; PDF Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/arxiv-research-paper-scraper</p>
+                        <p class="actor-desc">
+                            Search and extract structured arXiv research papers, authors, categories, abstracts, publish timestamps, and direct PDF URLs via the official arXiv Atom API.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; RAG Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/arxiv-research-paper-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 25 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Knowledge &amp; RAG</span>
+                            <span class="price-pill">$0.003 / article</span>
+                        </div>
+                        <h3 class="actor-title">Wikipedia RAG Knowledge &amp; Article Chunks Scraper</h3>
+                        <p class="actor-slug">vectordata-studio/wikipedia-rag-knowledge-scraper</p>
+                        <p class="actor-desc">
+                            Extract multilingual Wikipedia summaries, plaintext articles, RAG-ready text chunks, categories, word counts, and canonical metadata via official Wikipedia APIs.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; RAG Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/wikipedia-rag-knowledge-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 26 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Startup &amp; VC Leads</span>
+                            <span class="price-pill">$0.001 / company</span>
+                        </div>
+                        <h3 class="actor-title">Y Combinator Companies Directory Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/y-combinator-companies-scraper</p>
+                        <p class="actor-desc">
+                            Search and filter Y Combinator startup companies by keyword, YC batch (W24, S24), and hiring status&mdash;extracting oneLiner, website, industries, tags, and teamSize.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; Clay Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/y-combinator-companies-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 27 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Product Launches</span>
+                            <span class="price-pill">$0.002 / launch</span>
+                        </div>
+                        <h3 class="actor-title">Product Hunt Launches &amp; Maker Feed Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/product-hunt-launches-scraper</p>
+                        <p class="actor-desc">
+                            Monitor daily Product Hunt product launches from the official Atom XML feed by keyword or wildcard, extracting productName, tagline, authorName, and launch URLs.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; GTM Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/product-hunt-launches-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 28 -->
+                    <article class="actor-card" data-category="growth">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-growth">Domain &amp; SSL Intel</span>
+                            <span class="price-pill">$0.004 / domain</span>
+                        </div>
+                        <h3 class="actor-title">Domain WHOIS/RDAP, DNS &amp; SSL Auditor API</h3>
+                        <p class="actor-slug">vectordata-studio/domain-whois-rdap-ssl-auditor</p>
+                        <p class="actor-desc">
+                            Audit any domain via official ICANN RDAP, Cloudflare DoH A/NS DNS, and live TLS 443 socket inspection&mdash;returning registrar, domainAgeDays, expiry, and SSL health.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; SecOps Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/domain-whois-rdap-ssl-auditor"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 29 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Historical Web Intel</span>
+                            <span class="price-pill">$0.001 / snapshot</span>
+                        </div>
+                        <h3 class="actor-title">Wayback Machine CDX Archive &amp; Snapshot Scraper</h3>
+                        <p class="actor-slug">vectordata-studio/wayback-machine-archive-scraper</p>
+                        <p class="actor-desc">
+                            Query the Internet Archive Wayback Machine CDX API for historical URL snapshots, timestamps, HTTP status codes, MIME types, content digests, and archive links.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; OSINT Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/wayback-machine-archive-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Actor 30 -->
+                    <article class="actor-card" data-category="signals">
+                        <div class="actor-card-top">
+                            <span class="cat-badge cat-signals">Biomedical &amp; RAG</span>
+                            <span class="price-pill">$0.002 / paper</span>
+                        </div>
+                        <h3 class="actor-title">PubMed Biomedical &amp; Clinical Papers Scraper API</h3>
+                        <p class="actor-slug">vectordata-studio/pubmed-biomedical-papers-scraper</p>
+                        <p class="actor-desc">
+                            Search NCBI PubMed via official E-Utilities APIs to extract biomedical paper headlines, journals, authors, DOIs, PMC IDs, and publication dates for clinical RAG.
+                        </p>
+                        <div class="actor-footer">
+                            <span class="mcp-tag">MCP &amp; BioTech Ready</span>
+                            <a
+                                href="https://apify.com/vectordata-studio/pubmed-biomedical-papers-scraper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="actor-link"
+                            >
+                                Open Actor &#8599;
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guides & MCP Integration Section -->
+        <section id="guides" class="catalog-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-kicker">Playbooks &amp; Developer Docs</span>
+                        <h2 class="section-title">Guides &amp; MCP Integration</h2>
+                        <p class="section-subtitle">
+                            Copy-paste curl workflows, Clay/n8n enrichment recipes, and Model Context Protocol setup for Claude Desktop and Cursor.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="signal-list">
+                    <article class="signal-card">
+                        <div class="signal-head">
+                            <h3 class="signal-title">B2B Email Deliverability API: SPF, DKIM &amp; DMARC Playbook</h3>
+                            <span class="pill pill-low">Deliverability</span>
+                        </div>
+                        <p class="signal-excerpt">
+                            Fix RFC 7208 &gt;10 DNS lookup PermErrors, audit DMARC p=reject enforcement, and automate bulk cold-email hygiene in Clay &amp; n8n.
+                        </p>
+                        <div class="signal-footer">
+                            <span>Audit + Outreach Hook Guide</span>
+                            <a href="./guides/b2b-email-deliverability-api.html" class="actor-link">Read Guide &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="signal-card">
+                        <div class="signal-head">
+                            <h3 class="signal-title">Shopify App &amp; WordPress Churn Intelligence Guide</h3>
+                            <span class="pill pill-low">Churn Intel</span>
+                        </div>
+                        <p class="signal-excerpt">
+                            Turn 1–3 star merchant reviews and competitor switching signals into high-converting outbound triggers and product roadmap insights.
+                        </p>
+                        <div class="signal-footer">
+                            <span>Zero-LLM Churn Classification</span>
+                            <a href="./guides/shopify-app-churn-intelligence.html" class="actor-link">Read Guide &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="signal-card">
+                        <div class="signal-head">
+                            <h3 class="signal-title">Website, PDF, arXiv &amp; Wikipedia to LLM Markdown RAG</h3>
+                            <span class="pill pill-neutral">AI &amp; RAG</span>
+                        </div>
+                        <p class="signal-excerpt">
+                            Ingest sitemaps, public PDFs, Wikipedia articles, and arXiv papers into clean, deduplicated Markdown chunks with token estimates.
+                        </p>
+                        <div class="signal-footer">
+                            <span>RAG Pipeline Architecture</span>
+                            <a href="./guides/llm-rag-markdown-pdf-crawler.html" class="actor-link">Read Guide &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="signal-card">
+                        <div class="signal-head">
+                            <h3 class="signal-title">VectorData MCP Server for Claude Desktop &amp; Cursor</h3>
+                            <span class="pill pill-neutral">MCP Server</span>
+                        </div>
+                        <p class="signal-excerpt">
+                            Connect all 30 VectorData Studio tools natively to Claude Desktop, Cursor, or Windsurf via mcp.json with Pay-Per-Event billing.
+                        </p>
+                        <div class="signal-footer">
+                            <span>30-Tool MCP Integration</span>
+                            <a href="./guides/vectordata-mcp-server.html" class="actor-link">Read Guide &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integration & MCP Strip -->
+        <section id="integrations" class="integrations-section">
+            <div class="container">
+                <div class="integrations-box">
+                    <div class="integrations-copy">
+                        <span class="section-kicker">Plug Into Your Stack</span>
+                        <h2 class="section-title">Native REST API, Clay, n8n &amp; MCP Support</h2>
+                        <p class="section-subtitle">
+                            Every VectorData Studio Actor returns clean, typed JSON ready for Clay HTTP enrichments, n8n workflows, Zapier/Make webhooks, and Claude/Cursor MCP servers with pay-per-event pricing.
+                        </p>
+                        <div class="integration-pills">
+                            <span class="int-pill">Clay HTTP API</span>
+                            <span class="int-pill">n8n Community Node</span>
+                            <span class="int-pill">Apify MCP Server</span>
+                            <span class="int-pill">JSON / CSV Export</span>
+                            <span class="int-pill">$0 Fixed Monthly Fee</span>
+                        </div>
+                    </div>
+
+                    <div class="mcp-snippet-box" aria-label="Claude and Cursor MCP Configuration Snippet">
+                        <span class="mcp-snippet-label">MCP Client Config (Claude / Cursor)</span>
+                        <pre class="dns-code mcp-code">{
+  "mcpServers": {
+    "vectordata-apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--actors",
+        "vectordata-studio/b2b-email-deliverability-auditor,vectordata-studio/saas-status-outage-radar,vectordata-studio/oss-package-risk-auditor,vectordata-studio/hn-buying-intent-radar"]
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="legal" class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-meta">
+                <p class="footer-brand">
+                    <strong>VectorData Studio</strong> &mdash; Deterministic B2B Intelligence &amp; Zero-Burn Utilities
+                </p>
+                <nav class="legal-links" aria-label="Mobile Apps Legal Hub">
+                    <span class="legal-label">Mobile Apps Legal Hub:</span>
+                    <a href="./legal/receiptsnap-privacy.html">ReceiptSnap Privacy</a>
+                    <a href="./legal/receiptsnap-terms.html">ReceiptSnap Terms</a>
+                    <a href="./legal/invoicesnap-privacy.html">InvoiceSnap Privacy</a>
+                    <a href="./legal/invoicesnap-terms.html">InvoiceSnap Terms</a>
+                </nav>
+            </div>
+            <div class="footer-links">
+                <a href="https://apify.com/vectordata-studio" target="_blank" rel="noopener noreferrer">
+                    All Apify Actors &#8599;
+                </a>
+                <a
+                    href="https://apify.com/vectordata-studio/b2b-email-deliverability-auditor"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Bulk Deliverability API &#8599;
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>

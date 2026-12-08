@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B2B Email Deliverability API — SPF 10-Lookup, DKIM &amp; DMARC Checker | VectorData Studio</title>
+    <meta
+        name="description"
+        content="Automate B2B email deliverability audits via API: detect SPF RFC 7208 >10 DNS lookup PermErrors, DMARC p=reject enforcement, DKIM selectors, and verified contact emails."
+    />
+    <link rel="canonical" href="https://hidayat-io.github.io/vectordata-hub/guides/b2b-email-deliverability-api.html" />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "B2B Email Deliverability, SPF, DKIM & DMARC Auditor API",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Cloud API",
+          "url": "https://apify.com/vectordata-studio/b2b-email-deliverability-auditor",
+          "offers": {
+            "@type": "Offer",
+            "price": "0.005",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "VectorData Studio",
+            "url": "https://apify.com/vectordata-studio"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why does exceeding 10 SPF DNS lookups break B2B cold email deliverability?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "RFC 7208 strictly caps SPF evaluation at 10 DNS-querying mechanisms (include, a, mx, ptr, exists, redirect). Domains with 11 or more lookups trigger a PermError, causing Google Workspace and Microsoft 365 to fail SPF and route messages to spam."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does bulk email deliverability auditing cost via API?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "VectorData Studio charges $0.005 per domain audited via Pay-Per-Event on Apify with zero monthly subscription fee."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand" aria-label="VectorData Studio Home">
+                <span class="brand-text"><strong>VectorData</strong> Studio</span>
+            </a>
+            <nav class="site-nav" aria-label="Guide navigation">
+                <a href="../index.html#workbench">Free Grader</a>
+                <a href="../index.html#catalog">30-Actor Catalog</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="https://apify.com/vectordata-studio/b2b-email-deliverability-auditor" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                    Run Bulk API &#8599;
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-main">
+        <div class="container">
+            <article class="guide-article">
+                <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">&larr; Back to VectorData Hub</a>
+                    <span>/</span>
+                    <span>B2B Email Deliverability API</span>
+                </nav>
+
+                <span class="section-kicker">Deliverability &amp; Outbound Engineering</span>
+                <h1 class="hero-title">B2B Email Deliverability API: SPF, DKIM &amp; DMARC Auditor</h1>
+                <p class="hero-subtitle">
+                    Audit thousands of prospect domains for RFC 7208 SPF &gt;10 DNS lookup violations, unenforced DMARC (<code>p=none</code>), missing DKIM selectors, and verified B2B contact emails in Clay, n8n, or CI pipelines.
+                </p>
+
+                <div class="cta-row">
+                    <a href="../index.html#workbench" class="btn-primary">Test 1 Domain Free &rarr;</a>
+                    <a href="https://apify.com/vectordata-studio/b2b-email-deliverability-auditor" target="_blank" rel="noopener noreferrer" class="btn-conversion">
+                        Bulk Deliverability API ($0.005/domain) &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio/website-contact-email-extractor" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                        Website Contact Email Extractor ($0.004/page) &#8599;
+                    </a>
+                </div>
+
+                <section class="guide-section">
+                    <h2>Why Pure-DNS Audits Beat Generic Lead Lists</h2>
+                    <ul>
+                        <li><strong>RFC 7208 SPF Lookup Counter:</strong> Counts <code>include:</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists:</code>, and <code>redirect=</code> to flag domains exceeding the 10-lookup PermError ceiling.</li>
+                        <li><strong>DMARC Enforcement &amp; Spoofing Risk:</strong> Classifies <code>p=reject</code>, <code>p=quarantine</code>, <code>p=none</code>, and missing records alongside <code>rua=mailto:</code> reporting and <code>LOW</code>/<code>MEDIUM</code>/<code>HIGH</code> spoofing risk.</li>
+                        <li><strong>Ready-to-Send Agency Outreach Hook:</strong> Generates a deterministic 1-sentence diagnostic hook per domain for Clay or Smartlead personalization.</li>
+                    </ul>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Run via Apify REST API (cURL)</h2>
+                    <p>Pass any list of prospect domains to <code>vectordata-studio/b2b-email-deliverability-auditor</code> and receive typed JSON:</p>
+                    <pre class="code-block"><code>curl -X POST "https://api.apify.com/v2/acts/vectordata-studio~b2b-email-deliverability-auditor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domains": ["stripe.com", "hubspot.com", "acme-example.io"]
+  }'</code></pre>
+
+                    <pre class="code-block"><code>// Combine with verified homepage contact extraction:
+curl -X POST "https://api.apify.com/v2/acts/vectordata-studio~website-contact-email-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "urls": ["https://stripe.com"]
+  }'</code></pre>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3>Why does exceeding 10 SPF DNS lookups break B2B cold email deliverability?</h3>
+                            <p>RFC 7208 caps SPF evaluation at 10 DNS-querying mechanisms. Domains with 11+ lookups trigger a PermError, causing Google Workspace and Microsoft 365 to fail SPF and route messages to spam.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>How much does bulk email deliverability auditing cost via API?</h3>
+                            <p>Only $0.005 per domain audited via Pay-Per-Event on Apify with zero monthly subscription fee.</p>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand"><strong>VectorData Studio</strong> &mdash; <a href="../index.html">Back to 30-Actor Hub</a></p>
+            <div class="footer-links">
+                <a href="./vectordata-mcp-server.html">MCP Server Guide</a>
+                <a href="https://apify.com/vectordata-studio" target="_blank" rel="noopener noreferrer">Apify Store &#8599;</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

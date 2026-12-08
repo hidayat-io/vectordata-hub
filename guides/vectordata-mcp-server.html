@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VectorData Studio MCP Server for Claude Desktop &amp; Cursor (30 Tools) | VectorData Studio</title>
+    <meta
+        name="description"
+        content="Connect all 30 VectorData Studio B2B intelligence, deliverability, RAG, and research tools to Claude Desktop and Cursor via the open-source VectorData MCP Server."
+    />
+    <link rel="canonical" href="https://hidayat-io.github.io/vectordata-hub/guides/vectordata-mcp-server.html" />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "VectorData Studio MCP Server",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS, Linux, Windows",
+          "url": "https://github.com/hidayat-io/vectordata-mcp-server",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "VectorData Studio",
+            "url": "https://apify.com/vectordata-studio"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How many tools are exposed in the VectorData Studio MCP Server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The VectorData Studio MCP Server exposes all 30 deterministic Apify Actors covering B2B lead enrichment, email/SSL/DNS audits, SaaS/app churn intelligence, hiring signals, and RAG document extraction."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the VectorData MCP Server listed for Claude Desktop and Cursor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Add the mcp.json configuration to Claude Desktop or Cursor using your APIFY_TOKEN, or inspect the open-source server repository and Glama.ai MCP directory listing."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand" aria-label="VectorData Studio Home">
+                <span class="brand-text"><strong>VectorData</strong> Studio</span>
+            </a>
+            <nav class="site-nav" aria-label="Guide navigation">
+                <a href="../index.html#workbench">Live Tools</a>
+                <a href="../index.html#catalog">30-Actor Catalog</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="https://github.com/hidayat-io/vectordata-mcp-server" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                    GitHub MCP Repo &#8599;
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-main">
+        <div class="container">
+            <article class="guide-article">
+                <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">&larr; Back to VectorData Hub</a>
+                    <span>/</span>
+                    <span>VectorData MCP Server</span>
+                </nav>
+
+                <span class="section-kicker">Model Context Protocol (MCP)</span>
+                <h1 class="hero-title">VectorData Studio MCP Server for Claude Desktop &amp; Cursor</h1>
+                <p class="hero-subtitle">
+                    Give Claude Desktop, Cursor, and Windsurf direct access to all 30 VectorData Studio tools—from SPF/DMARC &amp; RDAP/SSL audits to YC company enrichment, SEC EDGAR filings, PubMed/arXiv papers, and LLM Markdown crawling.
+                </p>
+
+                <div class="cta-row">
+                    <a href="https://github.com/hidayat-io/vectordata-mcp-server" target="_blank" rel="noopener noreferrer" class="btn-conversion">
+                        Open GitHub Repo &#8599;
+                    </a>
+                    <a href="https://glama.ai" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Glama.ai MCP Directory &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                        View All 30 Apify Actors &#8599;
+                    </a>
+                </div>
+
+                <section class="guide-section">
+                    <h2>30-Tool Portfolio Summary</h2>
+                    <ul>
+                        <li><strong>Growth &amp; Lead Enrichment (12 Tools):</strong> Email deliverability, WHOIS/RDAP &amp; SSL audits, website tech stack &amp; contact emails, SEO/GEO audits, YC startups, GitHub repo leads, remote jobs, sitemaps, PDFs, and podcast host emails.</li>
+                        <li><strong>Apps &amp; E-Commerce Intelligence (4 Tools):</strong> Shopify App Store churn, WordPress plugin churn, Apple App Store reviews, and Shopify store SKU pricing.</li>
+                        <li><strong>Signals, News &amp; RAG Knowledge (14 Tools):</strong> ATS hiring, HN buying intent, npm/PyPI CVEs, SaaS outages, Google News RSS, Google Play reviews, YouTube RSS, Product Hunt launches, SEC EDGAR filings, Wayback Machine CDX, arXiv, PubMed, Wikipedia RAG, and LLM Markdown crawling.</li>
+                    </ul>
+                    <p>
+                        Discover and inspect the server metadata in open MCP registries such as <a href="https://glama.ai" target="_blank" rel="noopener noreferrer" class="actor-link">glama.ai</a> or clone directly from GitHub.
+                    </p>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Claude Desktop &amp; Cursor <code>mcp.json</code> Setup</h2>
+                    <p>Add the following configuration to your Claude Desktop (<code>claude_desktop_config.json</code>) or Cursor (<code>.cursor/mcp.json</code>):</p>
+                    <pre class="code-block"><code>{
+  "mcpServers": {
+    "vectordata-studio": {
+      "command": "npx",
+      "args": ["-y", "vectordata-mcp-server"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+
+                    <pre class="code-block"><code>// Or connect via the official Apify MCP server for selected Actors:
+{
+  "mcpServers": {
+    "vectordata-apify": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "vectordata-studio/b2b-email-deliverability-auditor,vectordata-studio/domain-whois-rdap-ssl-auditor,vectordata-studio/y-combinator-companies-scraper,vectordata-studio/sec-edgar-filings-scraper"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3>How many tools are exposed in the VectorData Studio MCP Server?</h3>
+                            <p>All 30 Pay-Per-Event VectorData Studio Actors are exposed with typed input schemas and deterministic JSON output.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>Is the VectorData MCP Server listed for Claude Desktop and Cursor?</h3>
+                            <p>Yes. Configure <code>mcp.json</code> in Claude Desktop or Cursor with your <code>APIFY_TOKEN</code>, and check the open-source repository and Glama.ai directory ecosystem.</p>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand"><strong>VectorData Studio</strong> &mdash; <a href="../index.html">Back to 30-Actor Hub</a></p>
+            <div class="footer-links">
+                <a href="./b2b-email-deliverability-api.html">Deliverability Guide</a>
+                <a href="https://apify.com/vectordata-studio" target="_blank" rel="noopener noreferrer">Apify Store &#8599;</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

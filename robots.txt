@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hidayat-io.github.io/vectordata-hub/sitemap.xml

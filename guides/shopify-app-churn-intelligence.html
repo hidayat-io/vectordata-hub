@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopify App Store &amp; WordPress Plugin Churn Intelligence API | VectorData Studio</title>
+    <meta
+        name="description"
+        content="Extract Shopify App Store &amp; WordPress.org plugin reviews, competitor switch mentions, and Shopify store product pricing via deterministic zero-LLM churn intelligence APIs."
+    />
+    <link rel="canonical" href="https://hidayat-io.github.io/vectordata-hub/guides/shopify-app-churn-intelligence.html" />
+    <meta name="theme-color" content="#070b14" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Shopify App Store Review & Churn Intelligence Radar",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Cloud API",
+          "url": "https://apify.com/vectordata-studio/shopify-app-churn-radar",
+          "offers": {
+            "@type": "Offer",
+            "price": "0.01",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "VectorData Studio",
+            "url": "https://apify.com/vectordata-studio"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does deterministic churn classification work without LLM token costs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Every review is scored using deterministic rule tables that detect billing complaints, broken updates, slow support, theme conflicts, and explicit competitor switching phrases without expensive LLM inference."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I combine app churn intelligence with live Shopify storefront catalog data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Pair shopify-app-churn-radar with shopify-products-store-scraper to track merchant product pricing, SKU discounts, and stock availability alongside app sentiment."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="brand" aria-label="VectorData Studio Home">
+                <span class="brand-text"><strong>VectorData</strong> Studio</span>
+            </a>
+            <nav class="site-nav" aria-label="Guide navigation">
+                <a href="../index.html#workbench">Live Tools</a>
+                <a href="../index.html#catalog">30-Actor Catalog</a>
+                <a href="../index.html#guides">Guides</a>
+                <a href="https://apify.com/vectordata-studio/shopify-app-churn-radar" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                    Open Churn Radar &#8599;
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-main">
+        <div class="container">
+            <article class="guide-article">
+                <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html">&larr; Back to VectorData Hub</a>
+                    <span>/</span>
+                    <span>Shopify App &amp; E-Com Churn Intelligence</span>
+                </nav>
+
+                <span class="section-kicker">SaaS Competitive &amp; E-Commerce Intel</span>
+                <h1 class="hero-title">Shopify App Store &amp; WordPress Churn Intelligence API</h1>
+                <p class="hero-subtitle">
+                    Mine competitor 1&ndash;3 star reviews, competitor-switch signals, abandoned WordPress plugins, and live Shopify store SKU pricing with deterministic Pay-Per-Event APIs.
+                </p>
+
+                <div class="cta-row">
+                    <a href="https://apify.com/vectordata-studio/shopify-app-churn-radar" target="_blank" rel="noopener noreferrer" class="btn-conversion">
+                        Shopify App Churn Radar &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio/shopify-products-store-scraper" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Shopify Store Products Scraper &#8599;
+                    </a>
+                    <a href="https://apify.com/vectordata-studio/wp-plugin-churn-radar" target="_blank" rel="noopener noreferrer" class="filter-btn">
+                        WordPress Plugin Churn Radar &#8599;
+                    </a>
+                </div>
+
+                <section class="guide-section">
+                    <h2>High-Signal Use Cases for SaaS Founders &amp; Agencies</h2>
+                    <ul>
+                        <li><strong>Competitor Switch Prospecting:</strong> Identify merchants explicitly naming competitors they left or migrated to inside Shopify App Store reviews.</li>
+                        <li><strong>Micro-PE &amp; Plugin Acquisition Scouting:</strong> Spot high-install WordPress.org plugins with unresolved support threads and outdated compatibility tags.</li>
+                        <li><strong>Storefront Merchandising Audits:</strong> Extract live Shopify product SKUs, compare-at discounts, and out-of-stock variants via <code>shopify-products-store-scraper</code> without proxies.</li>
+                    </ul>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Extract Competitor Churn Reviews via cURL</h2>
+                    <pre class="code-block"><code>curl -X POST "https://api.apify.com/v2/acts/vectordata-studio~shopify-app-churn-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "appSlugs": ["klaviyo-email-marketing", "judge-me-reviews"],
+    "maxReviewsPerApp": 50
+  }'</code></pre>
+
+                    <pre class="code-block"><code>// Extract live Shopify catalog &amp; pricing:
+curl -X POST "https://api.apify.com/v2/acts/vectordata-studio~shopify-products-store-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "storeUrls": ["https://allbirds.com"],
+    "maxProductsPerStore": 100
+  }'</code></pre>
+                </section>
+
+                <section class="guide-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3>How does deterministic churn classification work without LLM token costs?</h3>
+                            <p>Every review is evaluated with deterministic pattern rules covering billing friction, broken updates, support delays, and competitor switch keywords, keeping cost predictable at $0.004/review.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>Can I combine app churn intelligence with live Shopify storefront catalog data?</h3>
+                            <p>Yes. Pair <code>shopify-app-churn-radar</code> with <code>shopify-products-store-scraper</code> ($0.001/product) to monitor both merchant app stack pain and SKU pricing shifts.</p>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand"><strong>VectorData Studio</strong> &mdash; <a href="../index.html">Back to 30-Actor Hub</a></p>
+            <div class="footer-links">
+                <a href="./vectordata-mcp-server.html">MCP Server Guide</a>
+                <a href="https://apify.com/vectordata-studio" target="_blank" rel="noopener noreferrer">Apify Store &#8599;</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
